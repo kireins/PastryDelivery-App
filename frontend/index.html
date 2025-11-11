@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastry Delivery - Order Now</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --brown-dark: #6c3f2b;
+            --brown-light: #a88076;
+            --pink-light: #fld2de;
+            --pink-medium: #faded2;
+            --pink-dark: #e15f8c;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --light-bg: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-medium) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background: var(--brown-dark);
+            color: var(--white);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-img {
+            display: block;
+            margin: 0 auto 10px auto;
+            max-width: 180px;
+            width: 100%;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            animation: fadeInLogo 1s cubic-bezier(.4,0,.2,1);
+        }
+        @keyframes fadeInLogo {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        header h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header .auth-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        header button {
+            background: var(--pink-dark);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: background 0.3s ease;
+        }
+
+        header button:hover {
+            background: var(--pink-light);
+            color: var(--text-dark);
+        }
+
+        .token-display {
+            color: var(--pink-light);
+            font-size: 0.85em;
+            margin-top: 10px;
+            text-align: center;
+            word-break: break-all;
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* ==================== MENU SECTION ==================== */
+        .menu-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-section h2 {
+            color: var(--brown-dark);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid var(--pink-dark);
+            padding-bottom: 10px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: var(--light-bg);
+            border-radius: 8px;
+            padding: 15px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeInMenu 0.7s cubic-bezier(.4,0,.2,1) forwards;
+        }
+
+        @keyframes fadeInMenu {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-item:hover {
+            border-color: var(--pink-dark);
+            box-shadow: 0 6px 20px rgba(225, 95, 140, 0.15);
+        }
+
+        .menu-item h3 {
+            color: var(--brown-dark);
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .menu-item .description {
+            color: var(--text-light);
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .menu-item .price {
+            color: var(--pink-dark);
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .menu-item .add-btn {
+            background: var(--brown-dark);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s ease;
+            font-weight: bold;
+        }
+
+        .menu-item .add-btn:hover {
+            background: var(--brown-light);
+        }
+
+        /* ==================== SIDEBAR - ORDER SUMMARY ==================== */
+        .order-summary {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .order-summary h3 {
+            color: var(--brown-dark);
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            border-bottom: 2px solid var(--pink-dark);
+            padding-bottom: 10px;
+        }
+
+        .order-items {
+            margin-bottom: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid var(--pink-light);
+            margin-bottom: 10px;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-weight: bold;
+            color: var(--brown-dark);
+            font-size: 0.95em;
+        }
+
+        .order-item-qty {
+            color: var(--text-light);
+            font-size: 0.85em;
+        }
+
+        .order-item-price {
+            color: var(--pink-dark);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .remove-item-btn {
+            background: var(--pink-dark);
+            color: var(--white);
+            border: none;
+            padding: 3px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+        .order-totals {
+            border-top: 2px solid var(--pink-dark);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .total-row .label {
+            color: var(--text-light);
+        }
+
+        .total-row .amount {
+            font-weight: bold;
+            color: var(--brown-dark);
+        }
+
+        .total-row.final {
+            font-size: 1.2em;
+            color: var(--pink-dark);
+            margin-top: 10px;
+        }
+
+        /* ==================== DELIVERY FORM ==================== */
+        .delivery-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .delivery-section h2 {
+            color: var(--brown-dark);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid var(--pink-dark);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: var(--brown-dark);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--pink-light);
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--pink-dark);
+            box-shadow: 0 0 8px rgba(225, 95, 140, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ==================== ORDER BUTTON ==================== */
+        .order-button {
+            background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-light) 100%);
+            color: var(--white);
+            border: none;
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108, 63, 43, 0.3);
+        }
+
+        .order-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 63, 43, 0.4);
+        }
+
+        .order-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ==================== STATUS MESSAGES ==================== */
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .status-message.show {
+            display: block;
+        }
+
+        .status-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== ORDERS LIST ==================== */
+        .orders-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .orders-section h2 {
+            color: var(--brown-dark);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid var(--pink-dark);
+            padding-bottom: 10px;
+        }
+
+        .order-card {
+            background: var(--light-bg);
+            border-left: 5px solid var(--pink-dark);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInOrder 0.7s cubic-bezier(.4,0,.2,1) forwards;
+        }
+
+        @keyframes fadeInOrder {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .order-id {
+            color: var(--brown-dark);
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .order-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .order-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .order-status.confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .order-status.delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .order-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .order-info-item {
+            color: var(--text-light);
+        }
+
+        .order-info-label {
+            font-weight: bold;
+            color: var(--brown-dark);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            header .auth-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--pink-light);
+            border-radius: 50%;
+            border-top-color: var(--pink-dark);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <img src="pastry-logo.png" alt="Pastry Logo" class="logo-img" />
+            <h1>Pastry Delivery</h1>
+            <p style="text-align: center; margin-bottom: 10px;">Fresh Pastries Delivered to Your Door</p>
+            <div class="auth-buttons">
+                <button onclick="login()">Login</button>
+                <button onclick="logout()" id="logoutBtn" style="display: none;">Logout</button>
+            </div>
+            <div class="token-display" id="tokenDisplay" style="display: none;">
+                Token: <span id="tokenText"></span>
+            </div>
+        </header>
+
+        <!-- Status Messages -->
+        <div class="status-message" id="statusMessage"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Menu Section -->
+            <div class="menu-section">
+                <h2>📍 Available Menu</h2>
+                <div id="loadingMenus" class="loading" style="margin: 20px auto; display: none;"></div>
+                <div class="menu-grid" id="menuGrid"></div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h3>🛒 Order Summary</h3>
+                <div class="order-items" id="orderItems">
+                    <div class="empty-state">
+                        <p>No items yet</p>
+                    </div>
+                </div>
+                <div class="order-totals">
+                    <div class="total-row">
+                        <span class="label">Subtotal:</span>
+                        <span class="amount" id="subtotal">Rp 0</span>
+                    </div>
+                    <div class="total-row">
+                        <span class="label">Tax (5%):</span>
+                        <span class="amount" id="tax">Rp 0</span>
+                    </div>
+                    <div class="total-row final">
+                        <span>TOTAL</span>
+                        <span id="total">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delivery & Payment Section -->
+        <div class="delivery-section" id="deliverySection">
+            <h2>📦 Delivery & Payment</h2>
+            <form id="orderForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerName">Customer Name *</label>
+                        <input type="text" id="customerName" name="customerName" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number *</label>
+                        <input type="tel" id="customerPhone" name="customerPhone" placeholder="081234567890" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address *</label>
+                        <input type="email" id="customerEmail" name="customerEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method *</label>
+                        <select id="paymentMethod" name="paymentMethod" required>
+                            <option value="cash">Cash on Delivery</option>
+                            <option value="credit_card">Credit Card</option>
+                            <option value="debit_card">Debit Card</option>
+                            <option value="ewallet">E-Wallet</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryAddress">Delivery Address *</label>
+                    <textarea id="deliveryAddress" name="deliveryAddress" placeholder="Enter your complete delivery address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Special Notes (Optional)</label>
+                    <textarea id="notes" name="notes" placeholder="Any special requests or instructions?"></textarea>
+                </div>
+
+                <button type="submit" class="order-button" onclick="submitOrder(event)">Place Order - <span id="buttonTotal">Rp 0</span></button>
+            </form>
+        </div>
+
+        <!-- Order Popup Modal (injected dynamically) -->
+    </div>
+
+    <script>
+        // Configuration
+        const API_GATEWAY_URL = 'http://localhost:5005/api';
+        let token = localStorage.getItem('token');
+        let currentCart = [];
+
+        // ==================== AUTH ====================
+        function showStatus(message, type = 'info') {
+            const elem = document.getElementById('statusMessage');
+            elem.textContent = message;
+            elem.className = `status-message show ${type}`;
+            setTimeout(() => elem.classList.remove('show'), 5000);
+        }
+
+        function showLoginModal() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+            `;
+
+            modal.innerHTML = `
+                <div style="
+                    background: white;
+                    padding: 30px;
+                    border-radius: 10px;
+                    width: 90%;
+                    max-width: 400px;
+                    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                ">
+                    <h2 style="color: var(--brown-dark); margin-bottom: 20px; text-align: center;">🔐 Login</h2>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; color: var(--brown-dark); font-weight: bold;">Username</label>
+                        <input type="text" id="loginUsername" placeholder="admin" style="
+                            width: 100%;
+                            padding: 10px;
+                            border: 2px solid var(--brown-light);
+                            border-radius: 5px;
+                            font-size: 1em;
+                            box-sizing: border-box;
+                        " />
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; margin-bottom: 5px; color: var(--brown-dark); font-weight: bold;">Password</label>
+                        <input type="password" id="loginPassword" placeholder="password" style="
+                            width: 100%;
+                            padding: 10px;
+                            border: 2px solid var(--brown-light);
+                            border-radius: 5px;
+                            font-size: 1em;
+                            box-sizing: border-box;
+                        " />
+                    </div>
+
+                    <div style="display: flex; gap: 10px; justify-content: space-between;">
+                        <button onclick="cancelLogin()" style="
+                            flex: 1;
+                            padding: 12px;
+                            border: 2px solid var(--brown-light);
+                            background: white;
+                            color: var(--brown-dark);
+                            border-radius: 5px;
+                            font-size: 1em;
+                            font-weight: bold;
+                            cursor: pointer;
+                            transition: 0.3s;
+                        " onmouseover="this.background='#f5f5f5'" onmouseout="this.background='white'">
+                            Cancel
+                        </button>
+                        <button onclick="performLogin()" style="
+                            flex: 1;
+                            padding: 12px;
+                            background: var(--pink-dark);
+                            color: white;
+                            border: none;
+                            border-radius: 5px;
+                            font-size: 1em;
+                            font-weight: bold;
+                            cursor: pointer;
+                            transition: 0.3s;
+                        " onmouseover="this.background='var(--pink-medium)'" onmouseout="this.background='var(--pink-dark)'">
+                            Login
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+            document.getElementById('loginUsername').focus();
+
+            // Store modal reference for cancellation
+            window.currentLoginModal = modal;
+        }
+
+        function cancelLogin() {
+            if (window.currentLoginModal) {
+                window.currentLoginModal.remove();
+                window.currentLoginModal = null;
+            }
+            showStatus('Login cancelled', 'info');
+        }
+
+        function performLogin() {
+            const username = document.getElementById('loginUsername').value.trim() || 'admin';
+            const password = document.getElementById('loginPassword').value.trim() || 'password';
+
+            // Remove modal
+            if (window.currentLoginModal) {
+                window.currentLoginModal.remove();
+                window.currentLoginModal = null;
+            }
+
+            // Show loading status
+            showStatus('Logging in...', 'info');
+
+            fetch(`${API_GATEWAY_URL}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    token = data.token;
+                    localStorage.setItem('token', token);
+                    updateAuthUI();
+                    showStatus('Login successful! 🎉', 'success');
+                    loadMenus();
+                    loadOrders();
+                } else {
+                    showStatus('Login failed: ' + data.message, 'error');
+                }
+            })
+            .catch(err => showStatus('Login error: ' + err.message, 'error'));
+        }
+
+        function login() {
+            showLoginModal();
+        }
+
+        function logout() {
+            token = null;
+            localStorage.removeItem('token');
+            currentCart = [];
+            updateAuthUI();
+            showStatus('Logged out successfully', 'info');
+        }
+
+        function updateAuthUI() {
+            const tokenDisplay = document.getElementById('tokenDisplay');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            if (token) {
+                document.getElementById('tokenText').textContent = token.substring(0, 50) + '...';
+                tokenDisplay.style.display = 'block';
+                logoutBtn.style.display = 'block';
+                document.getElementById('deliverySection').style.display = 'block';
+            } else {
+                tokenDisplay.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                document.getElementById('deliverySection').style.display = 'none';
+                showStatus('Please login to continue', 'info');
+            }
+        }
+
+        // ==================== MENU LOADING ====================
+        function loadMenus() {
+            if (!token) {
+                showStatus('Please login first', 'error');
+                return;
+            }
+
+            const menuGrid = document.getElementById('menuGrid');
+            const loadingDiv = document.getElementById('loadingMenus');
+            loadingDiv.style.display = 'block';
+
+            fetch(`${API_GATEWAY_URL}/menus/restaurant/1`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                loadingDiv.style.display = 'none';
+                if (data.success && data.data.length > 0) {
+                    menuGrid.innerHTML = data.data.map(item => `
+                        <div class="menu-item">
+                            <h3>${item.name}</h3>
+                            <p class="description">${item.description}</p>
+                            <div class="price">Rp ${item.price.toLocaleString()}</div>
+                            <button class="add-btn" onclick="addToCart(${item.id}, '${item.name}', ${item.price})">
+                                Add to Cart
+                            </button>
+                        </div>
+                    `).join('');
+                } else {
+                    menuGrid.innerHTML = '<div class="empty-state"><p>No menu items available</p></div>';
+                }
+            })
+            .catch(err => {
+                loadingDiv.style.display = 'none';
+                showStatus('Error loading menus: ' + err.message, 'error');
+            });
+        }
+
+        // ==================== CART MANAGEMENT ====================
+        function addToCart(menuId, name, price) {
+            const existingItem = currentCart.find(item => item.menu_id === menuId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                currentCart.push({ menu_id: menuId, name, price, quantity: 1 });
+            }
+            updateCartUI();
+            showStatus(`${name} added to cart! 🛒`, 'success');
+        }
+
+        function removeFromCart(menuId) {
+            currentCart = currentCart.filter(item => item.menu_id !== menuId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const orderItems = document.getElementById('orderItems');
+            let subtotal = 0;
+
+            if (currentCart.length === 0) {
+                orderItems.innerHTML = '<div class="empty-state"><p>No items yet</p></div>';
+            } else {
+                orderItems.innerHTML = currentCart.map(item => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+                    return `
+                        <div class="order-item">
+                            <div class="order-item-info">
+                                <div class="order-item-name">${item.name}</div>
+                                <div class="order-item-qty">Qty: ${item.quantity}</div>
+                            </div>
+                            <span class="order-item-price">Rp ${itemTotal.toLocaleString()}</span>
+                            <button class="remove-item-btn" onclick="removeFromCart(${item.menu_id})">Remove</button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const tax = Math.round(subtotal * 0.05);
+            const total = subtotal + tax;
+
+            document.getElementById('subtotal').textContent = `Rp ${subtotal.toLocaleString()}`;
+            document.getElementById('tax').textContent = `Rp ${tax.toLocaleString()}`;
+            document.getElementById('total').textContent = `Rp ${total.toLocaleString()}`;
+            document.getElementById('buttonTotal').textContent = `Rp ${total.toLocaleString()}`;
+        }
+
+        // ==================== ORDER SUBMISSION ====================
+        function submitOrder(event) {
+            event.preventDefault();
+
+            if (!token) {
+                showStatus('Please login first', 'error');
+                return;
+            }
+
+            if (currentCart.length === 0) {
+                showStatus('Please add items to your cart', 'error');
+                return;
+            }
+
+            const customerName = document.getElementById('customerName').value;
+            const customerEmail = document.getElementById('customerEmail').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            const deliveryAddress = document.getElementById('deliveryAddress').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+
+            // First, create customer
+            fetch(`${API_GATEWAY_URL}/customers`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    name: customerName,
+                    email: customerEmail,
+                    phone: customerPhone
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    // Then create order
+                    return fetch(`${API_GATEWAY_URL}/orders`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({
+                            customer_id: data.data.id,
+                            restaurant_id: 1,
+                            items: currentCart,
+                            delivery_address: deliveryAddress,
+                            payment_method: paymentMethod
+                        })
+                    });
+                } else {
+                    throw new Error(data.message);
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showOrderPopup(data.data);
+                    currentCart = [];
+                    updateCartUI();
+                    document.getElementById('orderForm').reset();
+                } else {
+                    showStatus('Error placing order: ' + data.message, 'error');
+                }
+            })
+            .catch(err => showStatus('Error: ' + err.message, 'error'));
+        }
+
+        function showOrderPopup(order) {
+            // Remove any existing popup
+            if (window.currentOrderPopup) {
+                window.currentOrderPopup.remove();
+            }
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background: rgba(0,0,0,0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2000;
+                animation: fadeInOrder 0.5s cubic-bezier(.4,0,.2,1);
+            `;
+            modal.innerHTML = `
+                <div style="
+                    background: #fff;
+                    border-radius: 16px;
+                    max-width: 400px;
+                    width: 95vw;
+                    padding: 32px 24px 24px 24px;
+                    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+                    position: relative;
+                    font-family: 'Poppins', sans-serif;
+                    animation: fadeInOrder 0.7s cubic-bezier(.4,0,.2,1);
+                ">
+                    <button onclick="this.parentNode.parentNode.remove();window.currentOrderPopup=null;" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.5em;color:#e15f8c;cursor:pointer;">&times;</button>
+                    <h2 style="color:#6c3f2b;text-align:center;margin-bottom:18px;">🎉 Order Placed!</h2>
+                    <div style="margin-bottom:10px;"><b>Order #${order.id}</b></div>
+                    <div style="margin-bottom:10px;"><b>Customer:</b> ${order.customer_name || '-'}</div>
+                    <div style="margin-bottom:10px;"><b>Restaurant:</b> ${order.restaurant_name || '-'}</div>
+                    <div style="margin-bottom:10px;"><b>Total:</b> Rp ${order.total_price?.toLocaleString() || '-'}</div>
+                    <div style="margin-bottom:10px;"><b>Delivery:</b> ${order.delivery_address || '-'}</div>
+                    <div style="margin-bottom:10px;"><b>Status:</b> <span style='color:#e15f8c;font-weight:bold;'>${order.status?.toUpperCase() || '-'}</span></div>
+                    <div style="margin-bottom:10px;"><b>Items:</b><ul style='margin:8px 0 0 18px;padding:0;'>${order.items?.map(item => `<li>${item.name} x${item.quantity}</li>`).join('') || '-'}</ul></div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            window.currentOrderPopup = modal;
+        }
+
+        // ==================== LOAD ORDERS ====================
+        function loadOrders() {
+            if (!token) return;
+            // Try to get current customer email from form (after order placed)
+            const customerEmail = document.getElementById('customerEmail')?.value || '';
+            fetch(`${API_GATEWAY_URL}/orders`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.data.length > 0) {
+                    let filtered = data.data;
+                    if (customerEmail) {
+                        filtered = data.data.filter(order => order.customer_email === customerEmail);
+                    }
+                    document.getElementById('ordersSection').style.display = 'block';
+                    document.getElementById('ordersList').innerHTML = filtered.length > 0 ? filtered.map(order => `
+                        <div class="order-card">
+                            <div class="order-header">
+                                <div class="order-id">Order #${order.id}</div>
+                                <div class="order-status ${order.status}">${order.status.toUpperCase()}</div>
+                            </div>
+                            <div class="order-info">
+                                <div class="order-info-item">
+                                    <div class="order-info-label">Customer:</div>
+                                    <div>${order.customer_name}</div>
+                                </div>
+                                <div class="order-info-item">
+                                    <div class="order-info-label">Restaurant:</div>
+                                    <div>${order.restaurant_name}</div>
+                                </div>
+                                <div class="order-info-item">
+                                    <div class="order-info-label">Total:</div>
+                                    <div>Rp ${order.total_price.toLocaleString()}</div>
+                                </div>
+                                <div class="order-info-item">
+                                    <div class="order-info-label">Delivery:</div>
+                                    <div>${order.delivery_address}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('') : '<div class="empty-state"><p>No orders yet for this customer.</p></div>';
+                }
+            })
+            .catch(err => console.error('Error loading orders:', err));
+        }
+
+        // ==================== INITIALIZATION ====================
+        window.addEventListener('load', () => {
+            updateAuthUI();
+            if (token) {
+                loadMenus();
+                loadOrders();
+            }
+        });
+    </script>
+</body>
+</html>
